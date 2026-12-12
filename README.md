@@ -1,19 +1,19 @@
 Step 1) Download GitHub Repository and Unzip
 	
-	Remember where you put this because you need the folder path later!!!
+Remember where you put this because you need the folder path later!!!
 
 Step 2) Create a Google Earth Engine (GEE) account w/ noncommercial cloud project: 	https://code.earthengine.google.com/register
 	
-	Once you get this finished, you can access the GEE code editor at https://code.earthengine.google.com
-	Note: You can have multiple GEE code editor windows open at the same time
-	
-	Now, open the two .js files you downloaded from the repository and paste each into a seperate gee script and save
-	
-	The RSD predictors take a while to complete so get this started using the make_rsd_predictors_GEE script you just saved.  
-	
-	You can create these predictors for any state by changing the state abbreviation in this line:
-	
-	var my_state = 'WI' // Change to your state
+Once you get this finished, you can access the GEE code editor at https://code.earthengine.google.com
+Note: You can have multiple GEE code editor windows open at the same time
+
+Now, open the two .js files you downloaded from the repository and paste each into a seperate gee script and save
+
+The RSD predictors take a while to complete so get this started using the make_rsd_predictors_GEE script you just saved.  
+
+You can create these predictors for any state by changing the state abbreviation in this line:
+
+var my_state = 'WI' // Change to your state
 	   
 
 Step 3) Download and install the latest version of Conda: https://www.anaconda.com/products/distribution
