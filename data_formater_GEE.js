@@ -24,7 +24,7 @@ var renameBands_bio = function(image) {
 
 var renameBands_dist = function(image) {
   return image.select(
-    ['b1', 'b2'],
+    ['b1', 'b2', 'b3'],
     ['Distance_Roads', 'Distance_Roads_Normalized', 'Distance_River']
   );
 };
@@ -88,4 +88,13 @@ Export.image.toAsset({
   crs: "EPSG:5070",
   region: region,
   scale: my_scale
+});
+
+Export.image.toDrive({
+  image: predictors.toFloat(),  // your full predictor stack
+  description: state_abbr + '_' + taxa_abbr + '_predictors',
+  crs: "EPSG:5070",
+  scale: my_scale,
+  region: region,
+  maxPixels: 1e13
 });
