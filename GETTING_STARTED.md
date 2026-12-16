@@ -218,17 +218,48 @@ Now, upload your background and positive training data shapefiles. You need to u
 	
 
 
-### Step 6) Combine your predictors into a single GEE image.
-	
-Open the data_formater_GEE.js 
-Import the images you just uploaded into the script by clicking on them in your asset list and using the import button from the window that opens.
-Rename to wq, bio, dist and rsd
-Change state abbreviation and taxa abbreviation variables to match your data.
+### Step 6) Combine and Export Your Predictors in Google Earth Engine
 
-You will also need to create a geometry manually for your area of interest for creating your final heatmap.  This is done using the rectangle drawing tool
-on the map below the coding window. 
-	
-Step 7) Run the model
+1. Open `data_formater_GEE.js` in the Google Earth Engine Code Editor.
+
+2. Import the predictor images you uploaded in the previous steps:
+   - Locate the images in the **Assets** panel.
+   - Click each image and use the **Import** button in the window that opens.
+   - Rename the imported variables to `wq`, `bio`, `dist`, and `rsd`, corresponding to water quality, bioclimatic, distance, and remote sensing predictors, respectively.
+
+3. Update the `state_abbr` and `taxa_abbr` variables to match your study state and target taxon.
+
+4. Review the script to ensure that all predictor images are included and that the output image uses the correct variable names and band names.
+
+5. Run the script. It combines the predictor images into a single multiband image and exports the resulting image to two destinations:
+   - **Google Earth Engine Assets:** Saves the combined predictor image as an Earth Engine asset. This allows the image to be accessed directly in future GEE scripts without repeating the combination process.
+   - **Google Drive:** Exports the combined image as a GeoTIFF (`.tif`) to your Google Drive. This provides a local copy for use in the modeling workflow.
+
+6. **Download the GeoTIFF from Google Drive:**
+   - Open [Google Drive](https://drive.google.com/) using the Google account associated with your Earth Engine exports.
+   - Locate the exported GeoTIFF. Check the filename for the correct state and taxon abbreviation.
+   - If the export was sent to a specific Drive folder, navigate to that folder. Otherwise, check the root of your Drive.
+   - Right-click the `.tif` file and select **Download**.
+   - If Google Drive downloads the file as a compressed ZIP archive, extract the archive to access the `.tif` file.
+
+7. **Save the GeoTIFF with the other predictor rasters:**
+   - Move or copy the downloaded `.tif` into the predictor raster directory for the corresponding state and taxon.
+   - Keep the filename consistent with the naming convention used by the modeling notebook.
+
+   For example:
+
+   ```text
+   predictors/
+   └── MN/
+       ├── MN_ZM_predictor_stack.tif
+       ├── MN_ZM_wq.tif
+       ├── MN_ZM_bio.tif
+       ├── MN_ZM_dist.tif
+   ```
+
+   The combined predictor stack should be available locally before proceeding to the modeling notebook.
+
+### Step 7) Run the model
 
 Now that you have all you predictors, open the model script notebook, replace the user defined variables with your information and run the rest of the cells to start modelling. 
 
