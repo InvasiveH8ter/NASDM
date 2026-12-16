@@ -1,4 +1,4 @@
-# Nonindigenous Aquatic Species Risk Modeling
+# Nonindigenous Aquatic Species Distribution Modeling
 
 ## Overview
 
