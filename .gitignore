@@ -1,0 +1,20 @@
+
+# ============================================================
+# NASDM GitHub repository
+# Only explicitly approved project files are tracked.
+# ============================================================
+
+# Ignore everything in the project root
+/*
+
+# ------------------------------------------------------------
+# Files approved for GitHub
+# ------------------------------------------------------------
+
+!/.gitignore
+!/composite_metrics.R
+!/data_formater_GEE.js
+!/make_predictors.ipynb
+!/manuscript_model.ipynb
+!/nasdm_setup.py
+!/resources.zip
